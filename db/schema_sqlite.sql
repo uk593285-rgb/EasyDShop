@@ -1,9 +1,0 @@
-CREATE TABLE products(id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT UNIQUE, barcode TEXT, name TEXT, name_ur TEXT, aliases TEXT, price REAL CHECK(price>=0), stock INTEGER CHECK(stock>=0), batch TEXT, expiry TEXT);
-CREATE TABLE zones(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, lat REAL, lon REAL, radius_km REAL, active INTEGER);
-CREATE TABLE orders(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT, customer TEXT, lat REAL, lon REAL, items TEXT, total REAL, status TEXT, rider TEXT, settled INTEGER DEFAULT 0);
-CREATE TABLE order_events(id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER, at TEXT, event TEXT);
-CREATE TABLE loyalty_ledger(id INTEGER PRIMARY KEY AUTOINCREMENT, customer TEXT, order_id INTEGER, points INTEGER, at TEXT);
-CREATE TABLE rider_cash_sessions(id INTEGER PRIMARY KEY AUTOINCREMENT, rider TEXT, expected REAL, handed REAL, at TEXT);
-CREATE TABLE audit_log(id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT, action TEXT, detail TEXT);
-CREATE TRIGGER ev_u BEFORE UPDATE ON order_events BEGIN SELECT RAISE(ABORT,'immutable'); END;
-CREATE TRIGGER ev_d BEFORE DELETE ON order_events BEGIN SELECT RAISE(ABORT,'immutable'); END;
