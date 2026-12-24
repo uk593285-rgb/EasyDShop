@@ -1,6 +1,0 @@
-streamlit
-numpy<2.5
-faiss-cpu
-sentence-transformers
-openai
-pandas
