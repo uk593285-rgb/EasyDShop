@@ -36,7 +36,6 @@ def ask_brand_assistant(
 
     api_key = _get_api_key()
 
-    # Only fall back to mock if no API key is found or Admin kill switch is off
     if not ai_enabled or not api_key:
         preview = "\n\n".join(
             f"- **{h['source_file']}** (`{h['chunk_id']}`, score `{h['score']}`): {h['text'][:240]}..."
@@ -48,7 +47,6 @@ def ask_brand_assistant(
             "mock",
         )
 
-    # Auto-route based on key prefix: gsk_ -> Groq, otherwise xAI Grok
     if api_key.startswith("gsk_"):
         base_url = "https://api.groq.com/openai/v1"
         model = "llama-3.3-70b-versatile"
