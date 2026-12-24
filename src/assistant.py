@@ -6,16 +6,20 @@ from openai import OpenAI
 from src.rag import REFUSAL_MESSAGE, STRICT_SYSTEM_PROMPT, retrieve_brand_context
 
 
+def _get_secret_or_env(key_name: str, default: str = "") -> str:
+    try:
+        if key_name in st.secrets and str(st.secrets[key_name]).strip():
+            return str(st.secrets[key_name]).strip()
+    except Exception:
+        pass
+    return os.getenv(key_name, default).strip()
+
+
 def _get_api_key() -> str:
     for key_name in ("GROQ_API_KEY", "XAI_API_KEY"):
-        try:
-            if key_name in st.secrets and str(st.secrets[key_name]).strip():
-                return str(st.secrets[key_name]).strip()
-        except Exception:
-            pass
-        env_val = os.getenv(key_name, "").strip()
-        if env_val:
-            return env_val
+        val = _get_secret_or_env(key_name)
+        if val:
+            return val
     return ""
 
 
@@ -47,13 +51,19 @@ def ask_brand_assistant(
             "mock",
         )
 
+    configured_model = _get_secret_or_env("GROQ_MODEL") or _get_secret_or_env("XAI_MODEL")
+
     if api_key.startswith("gsk_"):
         base_url = "https://api.groq.com/openai/v1"
-        model = "llama-3.3-70b-versatile"
+        model = (
+            configured_model
+            if configured_model and configured_model != "llama-3.3-70b-versatile"
+            else "openai/gpt-oss-120b"
+        )
         mode = "groq"
     else:
         base_url = "https://api.x.ai/v1"
-        model = "grok-2-latest"
+        model = configured_model or "grok-2-latest"
         mode = "grok"
 
     client = OpenAI(api_key=api_key, base_url=base_url)
