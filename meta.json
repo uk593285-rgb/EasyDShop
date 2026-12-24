@@ -1,0 +1,19 @@
+{
+  "model_name": "all-MiniLM-L6-v2",
+  "num_chunks": 84,
+  "embedding_dim": 384,
+  "sources": [
+    "01_EasyDShop_Store_Profile_and_Service_Area (1).pdf",
+    "01_EasyDShop_Store_Profile_and_Service_Area.pdf",
+    "02_EasyDShop_Product_Catalog_and_Inventory_Rules (1).pdf",
+    "02_EasyDShop_Product_Catalog_and_Inventory_Rules.pdf",
+    "03_EasyDShop_Orders_Delivery_and_Rider_Operations (1).pdf",
+    "03_EasyDShop_Orders_Delivery_and_Rider_Operations.pdf",
+    "04_EasyDShop_Payments_Cancellations_and_Refunds (1).pdf",
+    "04_EasyDShop_Payments_Cancellations_and_Refunds.pdf",
+    "05_EasyDShop_Customer_Support_Loyalty_and_Ration_Planning (1).pdf",
+    "05_EasyDShop_Customer_Support_Loyalty_and_Ration_Planning.pdf",
+    "06_EasyDShop_AI_Assistant_Grok_Security_and_RAG_Policy (1).pdf",
+    "06_EasyDShop_AI_Assistant_Grok_Security_and_RAG_Policy.pdf"
+  ]
+}

@@ -1,0 +1,9 @@
+streamlit>=1.36
+pypdf
+sentence-transformers
+scikit-learn
+numpy
+openai
+sqlalchemy
+psycopg[binary]
+pytest
