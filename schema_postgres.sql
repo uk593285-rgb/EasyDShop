@@ -1,0 +1,9 @@
+CREATE TABLE products(id SERIAL PRIMARY KEY, sku TEXT UNIQUE, barcode TEXT, name TEXT, name_ur TEXT, aliases TEXT, price DOUBLE PRECISION CHECK(price>=0), stock INTEGER CHECK(stock>=0), batch TEXT, expiry TEXT);
+CREATE TABLE zones(id SERIAL PRIMARY KEY, name TEXT, lat DOUBLE PRECISION, lon DOUBLE PRECISION, radius_km DOUBLE PRECISION, active INTEGER);
+CREATE TABLE orders(id SERIAL PRIMARY KEY, created TEXT, customer TEXT, lat DOUBLE PRECISION, lon DOUBLE PRECISION, items TEXT, total DOUBLE PRECISION, status TEXT, rider TEXT, settled INTEGER DEFAULT 0);
+CREATE TABLE order_events(id SERIAL PRIMARY KEY, order_id INTEGER, at TEXT, event TEXT);
+CREATE TABLE loyalty_ledger(id SERIAL PRIMARY KEY, customer TEXT, order_id INTEGER, points INTEGER, at TEXT);
+CREATE TABLE rider_cash_sessions(id SERIAL PRIMARY KEY, rider TEXT, expected DOUBLE PRECISION, handed DOUBLE PRECISION, at TEXT);
+CREATE TABLE audit_log(id SERIAL PRIMARY KEY, at TEXT, action TEXT, detail TEXT);
+CREATE FUNCTION no_change() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'immutable'; END $$;
+CREATE TRIGGER ev_ud BEFORE UPDATE OR DELETE ON order_events FOR EACH ROW EXECUTE FUNCTION no_change();
